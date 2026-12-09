@@ -27,6 +27,12 @@ services:
     plan: free
     region: singapore
     healthCheckPath: /health
+    # Redeploy by itself when the server files change (not when only the apps change).
+    autoDeployTrigger: commit
+    buildFilter:
+      paths:
+        - Dockerfile
+        - nexride-backend.tar.gz
     envVars:
       - key: DATABASE_URL
         fromDatabase: { name: nexride-db, property: connectionString }
